@@ -1,0 +1,194 @@
+body {
+    font-family: "Montserrat", sans-serif;
+    min-height: 100vh;
+    /* garante que o body ocupe pelo menos a altura da viewport */
+    overflow: hidden;
+    /* remove a barra de rolagem */
+    margin: 0;
+
+    background-image: radial-gradient(at 0 0,#fff8ce, #fffb1d); /* gradiente de cor de fundo */
+}
+
+
+#wrapper {
+    width: 90%;
+    /* pra dar uma leve diminuida na largura do conteudo */
+    max-width: 1340px;
+    /* limita a largura maxima do conteudo */
+    margin: auto;
+    /* centraliza o conteudo horizontalmente */
+}
+
+header {
+    /* 50px é topo e bottom, e o 0 é left e right */
+    padding: 50px 0;
+
+}
+
+h1 {
+    font-size: 66px;
+
+}
+
+h1 strong {
+    text-transform: uppercase;
+    color: brown;
+}
+
+/* centralizado lado a lado o conteudo  */
+main {
+    display: flex;
+    gap: 1rem;
+    /* espaçamento entre os elementos flex */
+}
+
+/* o conteudo por padrão tem tamanhos diferentes um do outro, então para eu deixar com a mesma largura eu coloco */
+
+/* aqui estou trabalhando todo o elemento filho direto do main  */
+main>* {
+    flex: 1 0 0;
+    /*  aqui estou usando a forma abreviada do flex-grow, flex-shrink e flex-basis  */
+    /* ele é um atalho para os filhos diretos do flex container  */
+
+
+
+    /* flex-grow: 1;  faz com que os elementos filhos cresçam igualmente para preencher o espaço disponível */
+
+    /* flex-basis: 0;  o flex grow e basis foi o suficiente para deixar os dois elementos filhos com a mesma largura. quando eu expenciono o elemento ele fica com a mesma largura*/
+
+
+    /* 
+aqui estou apenas visualizando os elementos para facilitar o desenvolvimento no main>*
+section{
+    outline: 1px solid red; 
+}
+
+.animation {
+    outline: 1px solid blue;  */
+}
+
+/* o span ficaria maiusculo facilitando a leitura do usuario  */
+.upper {
+    text-transform: uppercase;
+}
+
+p{
+    font-weight: 300;
+}
+
+/* TRANSFORMANDO O FORMULARIO EM DISPLAY FLEX PARA FICAR LADO A LADO */
+form {
+    display: flex;
+    gap: 1rem;
+    /* espaçamento entre os elementos flex */
+}
+
+/* FORMATANDO O INPUT E O BOTÃO DE ENVIO  */
+/* tanto o text quanto o submit são inputs  */
+form input{
+    padding: 1rem;
+    border: 1px solid #ccc;
+
+   font-family: inherit; /* ele herda a fonte do elemento body, pois por padrão o input tem uma fonte diferente. ai o inherit ele força a herança*/
+    outline: none; /* remove a borda azul que aparece quando clica no input */
+    border-radius: 5px;
+}
+
+/* SELECIONANDO A COR DO BOTAO DE ENVIO   */
+form input[type="submit"]{
+   background-color: #1a0707;
+   color: white;
+}
+
+/* TIRAR A COR DO FUNDO DO INPUT DO TEXTO  */
+form input[type="text"]{
+    background-color: transparent;
+}
+
+/* COLOCANDO UMA COR MAIS CLARA NO PLACEHOLDER  */
+form input[type="text"]::placeholder{
+    color: #000000;
+}
+
+/* TRABALHANDO COM A ANIMAÇÃO DOS EMOJIS  */
+
+.animation {
+    position: relative; /*eu tive que colocar positiion relative no elemento pai para eu poder posicionar os elementos filhos com position absolute */
+   
+}
+
+.animation img {
+    position: absolute; 
+    /* para eu poder posicionar os emojis em qualquer lugar dentro da div animation */
+}
+
+
+/* SELECIONANDO O PRIMEIRO FILHO IMG DENTRO DA DIV ANIMATION   */
+.animation img:nth-child(1){
+     
+    left: 50px;
+    
+    z-index: 1; /* para garantir que o emoji fique na frente dos outros */
+    animation: topleft 2s infinite alternate; /* nome da animação, duração, infinito e alternate para voltar a animação */
+}
+
+
+/* ANIMACAO 2  */
+.animation img:nth-child(2){
+     /* outline: 1px solid red;  */
+    right: 50px;
+    top: 20px;
+    animation: topleft 2.5s .5s infinite alternate; /* nome da animação, duração, infinito e alternate para voltar a animação */
+}
+
+
+.animation img:nth-child(3){
+    
+    
+    left: 20px;
+    top: 0;
+    animation: topleft 2.4s .5s infinite alternate; /* nome da animação, duração, infinito e alternate para voltar a animação */
+}
+
+.animation img:nth-child(4){
+  
+    
+    right: 20px;
+    top: 300px;
+    animation: topleft 2.8s 1s infinite alternate; /* nome da animação, duração, infinito e alternate para voltar a animação */
+}
+
+.animation img:nth-child(5){
+     
+    left: -50px;
+    top: 130px;
+    animation: topleft 3.2s 1.5s infinite alternate; /* nome da animação, duração, infinito e alternate para voltar a animação */
+}
+
+.animation img:nth-child(6){
+   
+    right: 390px;
+    top: 320px;
+    animation: topleft 2.2s 1s infinite alternate; /* nome da animação, duração, infinito e alternate para voltar a animação */
+}
+
+
+
+
+
+
+/* KEYFRAME DA ANIMACAO DOS EMOJIS  */
+
+@keyframes topleft {
+    from{
+        transform: translate(0,0)
+    }
+
+    /* quero mover um pouco para a esquerda (-10px) */
+    /* e na parte vertical quero mover para cima (-30px)  */
+    to{ 
+        /* no projeto a variação horinzontal é menor que a vertical. ele se move mais na vertical do que na horizontal */
+        transform: translate(-10px, -30px)
+    }
+
+}
